@@ -26,47 +26,47 @@ jobs:
            defaultConfig{applicationId "com.alfanar.tiktok";minSdk 21;targetSdk 34;versionCode 1;versionName "1.0"}}
           EOF
           cat > app/src/main/AndroidManifest.xml <<'EOF'
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"><uses-permission android:name="android.permission.INTERNET"/><uses-feature android:name="android.software.leanback" android:required="false"/><uses-feature android:name="android.hardware.touchscreen" android:required="false"/><application android:label="تيك توك الفنار" android:theme="@android:style/Theme.NoTitleBar.Fullscreen" android:usesCleartextTraffic="true"><activity android:name=".MainActivity" android:exported="true" android:screenOrientation="landscape" android:configChanges="orientation|screenSize|keyboardHidden"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/><category android:name="android.intent.category.LEANBACK_LAUNCHER"/></intent-filter></activity></application></manifest>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android"><uses-permission android:name="android.permission.INTERNET"/><uses-feature android:name="android.software.leanback" android:required="false"/><uses-feature android:name="android.hardware.touchscreen" android:required="false"/><application android:label="تيك توك الفنار" android:theme="@android:style/Theme.NoTitleBar.Fullscreen" android:usesCleartextTraffic="true"><activity android:name=".MainActivity" android:exported="true" android:screenOrientation="landscape" android:configChanges="orientation|screenSize|keyboardHidden"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/><category android:name="android.intent.category.LEANBACK_LAUNCHER"/></intent-filter></activity></application></manifest>
           EOF
           cat > app/src/main/java/com/alfanar/tiktok/MainActivity.java <<'EOF'
 
-package com.alfanar.tiktok;
-import android.app.Activity;import android.os.Bundle;import android.view.*;import android.webkit.*;
-public class MainActivity extends Activity{
- WebView w;
- protected void onCreate(Bundle b){super.onCreate(b);
-  getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-  w=new WebView(this);w.setBackgroundColor(0xff000000);
-  WebSettings s=w.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setMediaPlaybackRequiresUserGesture(false);s.setLoadWithOverviewMode(true);s.setUseWideViewPort(true);
-  s.setUserAgentString("Mozilla/5.0 (Linux; Android 11; SM-T500) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36");
-  CookieManager.getInstance().setAcceptCookie(true);CookieManager.getInstance().setAcceptThirdPartyCookies(w,true);
-  w.setWebViewClient(new WebViewClient());
-  w.setWebChromeClient(new WebChromeClient());
-  setContentView(w);
-  if(b==null)w.loadUrl("https://www.tiktok.com/foryou?lang=ar");else w.restoreState(b);
- }
- protected void onSaveInstanceState(Bundle b){super.onSaveInstanceState(b);w.saveState(b);}
- void js(String x){w.evaluateJavascript(x,null);}
- public boolean dispatchKeyEvent(KeyEvent e){
-  if(e.getAction()==KeyEvent.ACTION_DOWN){
-   int k=e.getKeyCode();
-   if(k==KeyEvent.KEYCODE_DPAD_DOWN){js("window.scrollBy(0,window.innerHeight);document.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',keyCode:40,bubbles:true}));");return true;}
-   if(k==KeyEvent.KEYCODE_DPAD_UP){js("window.scrollBy(0,-window.innerHeight);document.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowUp',keyCode:38,bubbles:true}));");return true;}
-   if(k==KeyEvent.KEYCODE_DPAD_CENTER||k==KeyEvent.KEYCODE_ENTER){js("var v=document.querySelector('video');if(v){if(v.paused)v.play();else v.pause();}");return true;}
-   if(k==KeyEvent.KEYCODE_MENU){w.loadUrl("https://www.tiktok.com/login?lang=ar");return true;}
-  }
-  return super.dispatchKeyEvent(e);
- }
- public void onBackPressed(){if(w.canGoBack())w.goBack();else super.onBackPressed();}
-}
+          package com.alfanar.tiktok;
+          import android.app.Activity;import android.os.Bundle;import android.view.*;import android.webkit.*;
+          public class MainActivity extends Activity{
+           WebView w;
+           protected void onCreate(Bundle b){super.onCreate(b);
+            getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            w=new WebView(this);w.setBackgroundColor(0xff000000);
+            WebSettings s=w.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setMediaPlaybackRequiresUserGesture(false);s.setLoadWithOverviewMode(true);s.setUseWideViewPort(true);
+            s.setUserAgentString("Mozilla/5.0 (Linux; Android 11; SM-T500) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36");
+            CookieManager.getInstance().setAcceptCookie(true);CookieManager.getInstance().setAcceptThirdPartyCookies(w,true);
+            w.setWebViewClient(new WebViewClient());
+            w.setWebChromeClient(new WebChromeClient());
+            setContentView(w);
+            if(b==null)w.loadUrl("https://www.tiktok.com/foryou?lang=ar");else w.restoreState(b);
+           }
+           protected void onSaveInstanceState(Bundle b){super.onSaveInstanceState(b);w.saveState(b);}
+           void js(String x){w.evaluateJavascript(x,null);}
+           public boolean dispatchKeyEvent(KeyEvent e){
+            if(e.getAction()==KeyEvent.ACTION_DOWN){
+             int k=e.getKeyCode();
+             if(k==KeyEvent.KEYCODE_DPAD_DOWN){js("window.scrollBy(0,window.innerHeight);document.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',keyCode:40,bubbles:true}));");return true;}
+             if(k==KeyEvent.KEYCODE_DPAD_UP){js("window.scrollBy(0,-window.innerHeight);document.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowUp',keyCode:38,bubbles:true}));");return true;}
+             if(k==KeyEvent.KEYCODE_DPAD_CENTER||k==KeyEvent.KEYCODE_ENTER){js("var v=document.querySelector('video');if(v){if(v.paused)v.play();else v.pause();}");return true;}
+             if(k==KeyEvent.KEYCODE_MENU){w.loadUrl("https://www.tiktok.com/login?lang=ar");return true;}
+            }
+            return super.dispatchKeyEvent(e);
+           }
+           public void onBackPressed(){if(w.canGoBack())w.goBack();else super.onBackPressed();}
+          }
           EOF
           curl -L -o gradle.zip https://services.gradle.org/distributions/gradle-8.7-bin.zip
           unzip -q gradle.zip
           ./gradle-8.7/bin/gradle assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk AlfanarTikTok-v1.apk
+          cp app/build/outputs/apk/debug/app-debug.apk AlfanarTikTok-v2.apk
       - name: Release APK
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1
-          name: تيك توك الفنار v1
-          files: AlfanarTikTok-v1.apk
+          tag_name: v2
+          name: تيك توك الفنار v2
+          files: AlfanarTikTok-v2.apk
