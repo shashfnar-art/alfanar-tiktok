@@ -23,7 +23,7 @@ jobs:
           cat > app/build.gradle <<'EOF'
           plugins{id "com.android.application"}
           android{namespace "com.alfanar.tiktok";compileSdk 34
-           defaultConfig{applicationId "com.alfanar.tiktok";minSdk 21;targetSdk 34;versionCode 12;versionName "1.0"}}
+           defaultConfig{applicationId "com.alfanar.tiktok";minSdk 21;targetSdk 34;versionCode 13;versionName "1.0"}}
           EOF
           cat > app/src/main/res/drawable/ic_launcher.xml <<'EOF'
           <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
@@ -63,7 +63,7 @@ jobs:
              if(k==KeyEvent.KEYCODE_DPAD_RIGHT){js("var v=document.querySelector('video');if(v)v.currentTime=Math.min(v.duration||1e9,v.currentTime+10);");return true;}
              if(k==KeyEvent.KEYCODE_DPAD_LEFT){js("var v=document.querySelector('video');if(v)v.currentTime=Math.max(0,v.currentTime-10);");return true;}
              if(k==KeyEvent.KEYCODE_DPAD_CENTER||k==KeyEvent.KEYCODE_ENTER){js("var v=document.querySelector('video');if(v){if(v.paused){window._alfPause=false;v.play();}else{window._alfPause=true;v.pause();}}");return true;}
-             if(k==KeyEvent.KEYCODE_MENU||k==KeyEvent.KEYCODE_SEARCH){final EditText et=new EditText(this);et.setHint("اكتب اسم او كلمة البحث");new AlertDialog.Builder(this).setTitle("بحث تيك توك").setView(et).setPositiveButton("بحث",new DialogInterface.OnClickListener(){public void onClick(DialogInterface d,int i){try{String q=java.net.URLEncoder.encode(et.getText().toString(),"UTF-8");w.loadUrl("https://www.tiktok.com/search?q="+q+"&lang=ar");}catch(Exception e){}}}).setNegativeButton("إلغاء",null).show();return true;}
+             if(k==KeyEvent.KEYCODE_MENU||k==KeyEvent.KEYCODE_SEARCH){final EditText et=new EditText(this);et.setHint("اكتب اسم او كلمة البحث");new AlertDialog.Builder(this).setTitle("بحث تيك توك").setView(et).setPositiveButton("بحث",new DialogInterface.OnClickListener(){public void onClick(DialogInterface d,int i){try{String q=java.net.URLEncoder.encode(et.getText().toString(),"UTF-8");w.loadUrl("https://www.tiktok.com/search?q="+q+"&lang=ar");}catch(Exception e){}}}).setNeutralButton("تسجيل الدخول",new DialogInterface.OnClickListener(){public void onClick(DialogInterface d,int i){w.loadUrl("https://www.tiktok.com/login?lang=ar");}}).setNegativeButton("إلغاء",null).show();return true;}
             }
             return super.dispatchKeyEvent(e);
            }
@@ -73,10 +73,10 @@ jobs:
           curl -L -o gradle.zip https://services.gradle.org/distributions/gradle-8.7-bin.zip
           unzip -q gradle.zip
           ./gradle-8.7/bin/gradle assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk AlfanarTikTok-v12.apk
+          cp app/build/outputs/apk/debug/app-debug.apk AlfanarTikTok-v13.apk
       - name: Release APK
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: v12
-          name: تيك توك الفنار v12
-          files: AlfanarTikTok-v12.apk
+          tag_name: v13
+          name: تيك توك الفنار v13
+          files: AlfanarTikTok-v13.apk
