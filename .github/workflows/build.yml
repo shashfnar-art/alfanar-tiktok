@@ -23,7 +23,7 @@ jobs:
           cat > app/build.gradle <<'EOF'
           plugins{id "com.android.application"}
           android{namespace "com.alfanar.tiktok";compileSdk 34
-           defaultConfig{applicationId "com.alfanar.tiktok";minSdk 21;targetSdk 34;versionCode 8;versionName "1.0"}}
+           defaultConfig{applicationId "com.alfanar.tiktok";minSdk 21;targetSdk 34;versionCode 9;versionName "1.0"}}
           EOF
           cat > app/src/main/res/drawable/ic_launcher.xml <<'EOF'
           <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
@@ -34,7 +34,7 @@ jobs:
           </vector>
           EOF
           cat > app/src/main/AndroidManifest.xml <<'EOF'
-          <manifest xmlns:android="http://schemas.android.com/apk/res/android"><uses-permission android:name="android.permission.INTERNET"/><uses-feature android:name="android.software.leanback" android:required="false"/><uses-feature android:name="android.hardware.touchscreen" android:required="false"/><application android:label="تيك توك الفنار" android:icon="@drawable/ic_launcher" android:roundIcon="@drawable/ic_launcher" android:banner="@drawable/ic_launcher" android:theme="@android:style/Theme.NoTitleBar.Fullscreen" android:usesCleartextTraffic="true"><activity android:name=".MainActivity" android:exported="true" android:screenOrientation="landscape" android:configChanges="orientation|screenSize|keyboardHidden"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/><category android:name="android.intent.category.LEANBACK_LAUNCHER"/></intent-filter></activity></application></manifest>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android"><uses-permission android:name="android.permission.INTERNET"/><uses-feature android:name="android.software.leanback" android:required="false"/><uses-feature android:name="android.hardware.touchscreen" android:required="false"/><application android:label="تيك توك الفنار" android:icon="@drawable/ic_launcher" android:roundIcon="@drawable/ic_launcher" android:banner="@drawable/ic_launcher" android:theme="@android:style/Theme.NoTitleBar.Fullscreen" android:usesCleartextTraffic="true" android:hardwareAccelerated="true"><activity android:name=".MainActivity" android:exported="true" android:screenOrientation="landscape" android:configChanges="orientation|screenSize|keyboardHidden"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/><category android:name="android.intent.category.LEANBACK_LAUNCHER"/></intent-filter></activity></application></manifest>
           EOF
           cat > app/src/main/java/com/alfanar/tiktok/MainActivity.java <<'EOF'
 
@@ -46,9 +46,9 @@ jobs:
             getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
             w=new WebView(this);w.setBackgroundColor(0xff000000);
             WebSettings s=w.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setMediaPlaybackRequiresUserGesture(false);s.setLoadWithOverviewMode(true);s.setUseWideViewPort(true);s.setCacheMode(WebSettings.LOAD_DEFAULT);w.setInitialScale(100);
-            s.setUserAgentString("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36");
+            s.setUserAgentString("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36");
             CookieManager.getInstance().setAcceptCookie(true);CookieManager.getInstance().setAcceptThirdPartyCookies(w,true);
-            w.setWebViewClient(new WebViewClient(){public void onPageFinished(WebView v,String u){v.evaluateJavascript("setInterval(function(){if(!document.getElementById('alf')){var st=document.createElement('style');st.id='alf';st.textContent='video{object-fit:contain!important;background:#000!important}';document.head.appendChild(st);}document.querySelectorAll('video').forEach(function(a){a.muted=false;});var p=document.querySelector('video');if(p&&p.paused&&!window._alfPause)p.play();},1500)",null);}});
+            w.setWebViewClient(new WebViewClient(){public void onPageStarted(WebView v,String u,android.graphics.Bitmap f){v.evaluateJavascript("try{var o=HTMLVideoElement.prototype.canPlayType;HTMLVideoElement.prototype.canPlayType=function(t){if(t&&(t.indexOf('hvc')>-1||t.indexOf('hev')>-1||t.indexOf('av01')>-1))return '';return o.call(this,t);};if(window.MediaSource&&MediaSource.isTypeSupported){var m=MediaSource.isTypeSupported.bind(MediaSource);MediaSource.isTypeSupported=function(t){if(t&&(t.indexOf('hvc')>-1||t.indexOf('hev')>-1||t.indexOf('av01')>-1))return false;return m(t);};}}catch(e){}",null);}public void onPageFinished(WebView v,String u){v.evaluateJavascript("setInterval(function(){if(!document.getElementById('alf')){var st=document.createElement('style');st.id='alf';st.textContent='video{object-fit:contain!important;background:#000!important}';document.head.appendChild(st);}document.querySelectorAll('video').forEach(function(a){a.muted=false;if(!a._alfEnd){a._alfEnd=1;a.addEventListener('ended',function(){var bs=[].slice.call(document.querySelectorAll('button')).filter(function(b){var r=b.getBoundingClientRect();return r.width>25&&r.width<80&&r.height>25&&r.height<80&&r.x<140&&r.y>innerHeight*0.15&&r.y<innerHeight*0.65;}).sort(function(x,y){return x.getBoundingClientRect().y-y.getBoundingClientRect().y;});if(bs.length>=2)bs[bs.length-1].click();});}});var p=document.querySelector('video');if(p&&p.paused&&!window._alfPause)p.play();},1500)",null);}});
             w.setWebChromeClient(new WebChromeClient());
             setContentView(w);
             if(b==null)w.loadUrl("https://www.tiktok.com/foryou?lang=ar");else w.restoreState(b);
@@ -71,10 +71,10 @@ jobs:
           curl -L -o gradle.zip https://services.gradle.org/distributions/gradle-8.7-bin.zip
           unzip -q gradle.zip
           ./gradle-8.7/bin/gradle assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk AlfanarTikTok-v8.apk
+          cp app/build/outputs/apk/debug/app-debug.apk AlfanarTikTok-v9.apk
       - name: Release APK
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: v8
-          name: تيك توك الفنار v8
-          files: AlfanarTikTok-v8.apk
+          tag_name: v9
+          name: تيك توك الفنار v9
+          files: AlfanarTikTok-v9.apk
