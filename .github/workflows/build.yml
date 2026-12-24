@@ -23,7 +23,7 @@ jobs:
           cat > app/build.gradle <<'EOF'
           plugins{id "com.android.application"}
           android{namespace "com.alfanar.tiktok";compileSdk 34
-           defaultConfig{applicationId "com.alfanar.tiktok";minSdk 21;targetSdk 34;versionCode 1;versionName "1.0"}}
+           defaultConfig{applicationId "com.alfanar.tiktok";minSdk 21;targetSdk 34;versionCode 3;versionName "1.0"}}
           EOF
           cat > app/src/main/AndroidManifest.xml <<'EOF'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android"><uses-permission android:name="android.permission.INTERNET"/><uses-feature android:name="android.software.leanback" android:required="false"/><uses-feature android:name="android.hardware.touchscreen" android:required="false"/><application android:label="تيك توك الفنار" android:theme="@android:style/Theme.NoTitleBar.Fullscreen" android:usesCleartextTraffic="true"><activity android:name=".MainActivity" android:exported="true" android:screenOrientation="landscape" android:configChanges="orientation|screenSize|keyboardHidden"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/><category android:name="android.intent.category.LEANBACK_LAUNCHER"/></intent-filter></activity></application></manifest>
@@ -37,10 +37,10 @@ jobs:
            protected void onCreate(Bundle b){super.onCreate(b);
             getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
             w=new WebView(this);w.setBackgroundColor(0xff000000);
-            WebSettings s=w.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setMediaPlaybackRequiresUserGesture(false);s.setLoadWithOverviewMode(true);s.setUseWideViewPort(true);
-            s.setUserAgentString("Mozilla/5.0 (Linux; Android 11; SM-T500) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36");
+            WebSettings s=w.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setMediaPlaybackRequiresUserGesture(false);s.setLoadWithOverviewMode(true);s.setUseWideViewPort(true);s.setCacheMode(WebSettings.LOAD_DEFAULT);w.setInitialScale(70);
+            s.setUserAgentString("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36");
             CookieManager.getInstance().setAcceptCookie(true);CookieManager.getInstance().setAcceptThirdPartyCookies(w,true);
-            w.setWebViewClient(new WebViewClient());
+            w.setWebViewClient(new WebViewClient(){public void onPageFinished(WebView v,String u){v.evaluateJavascript("setInterval(function(){var x=document.querySelectorAll('header,[data-e2e=nav-foryou]');document.querySelectorAll('video').forEach(function(a){a.muted=false;});var p=document.querySelector('video');if(p&&p.paused)p.play();},1500)",null);}});
             w.setWebChromeClient(new WebChromeClient());
             setContentView(w);
             if(b==null)w.loadUrl("https://www.tiktok.com/foryou?lang=ar");else w.restoreState(b);
@@ -63,10 +63,10 @@ jobs:
           curl -L -o gradle.zip https://services.gradle.org/distributions/gradle-8.7-bin.zip
           unzip -q gradle.zip
           ./gradle-8.7/bin/gradle assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk AlfanarTikTok-v2.apk
+          cp app/build/outputs/apk/debug/app-debug.apk AlfanarTikTok-v3.apk
       - name: Release APK
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
-          tag_name: v2
-          name: تيك توك الفنار v2
-          files: AlfanarTikTok-v2.apk
+          tag_name: v3
+          name: تيك توك الفنار v3
+          files: AlfanarTikTok-v3.apk
